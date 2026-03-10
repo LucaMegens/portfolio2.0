@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── 0x00 Studios — Monolith & Light ── */
+  --color-brand-black:     #010101;   /* Obsidian Black  */
+  --color-brand-graphite:  #333333;   /* Graphite        */
+  --color-brand-white:     #F5F5F5;   /* Off-White       */
+  --color-brand-silver:    #C0C0C0;   /* Polished Silver */
+  --color-brand-gold:      #D4A757;   /* Molten Gold     */
+  --color-brand-aurora:    #001F5B;   /* Deep Aurora Blue */
+  --color-brand-darkgrey:  #1a1a1a;
+  --color-brand-lightgrey: #8a8a8a;
+
+  /* Keep legacy names mapped to new palette for compatibility */
+  --color-brand-yellow:    #D4A757;
+  --color-brand-blue:      #001F5B;
+
+  --font-sans: 'Tenor Sans', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Inter', monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-black text-brand-white antialiased overflow-x-hidden;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 300;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Tenor Sans', Georgia, serif;
+  }
+
+  ::selection {
+    @apply bg-brand-gold text-brand-black;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { @apply bg-brand-black; }
+  ::-webkit-scrollbar-thumb { background: #333; }
+  ::-webkit-scrollbar-thumb:hover { background: #D4A757; }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-black/40 backdrop-blur-xl border border-white/7;
+  }
+
+  .gold-line {
+    @apply bg-brand-gold;
+  }
+
+  .label-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #D4A757;
+  }
+
+  .tenor {
+    font-family: 'Tenor Sans', Georgia, serif;
+  }
+}
